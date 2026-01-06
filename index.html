@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <h1>Опрос по TrustMe.uz</h1>
+  <form id="surveyForm">
+    <!-- Вопросы из пула (см. ниже). Адаптируйте под нужное количество. -->
+    <label>1. Насколько вы удовлетворены сервисом TrustMe? (1-10)</label><br>
+    <input type="number" name="q1" min="1" max="10"><br>
+    <label>2. Какими способами подписания вы пользуетесь чаще всего?</label><br>
+    <textarea name="q2"></textarea><br>
+    <label>3. Что бы вы хотели изменить в сервисе TrustMe?</label><br>
+    <textarea name="q2"></textarea><br>
+<label>4. Были ли функции, которые вы ожидали увидеть, но не нашли?</label><br>
+    <textarea name="q2"></textarea><br>
+<label>5. Что вы делаете в TrustMe регулярно, но это кажется неудобным?</label><br>
+    <textarea name="q2"></textarea><br>
+<label>6. Какие процессы вы ещё не автоматизировали, но хотели бы?</label><br>
+    <textarea name="q2"></textarea><br>
+    <!-- Добавьте остальные вопросы аналогично -->
+    <button type="button" onclick="submitSurvey()">Отправить</button>
+  </form>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+
+    const company = tg.initDataUnsafe.start_param || 'Не указано'; // Извлекаем компанию из startapp
+
+    function submitSurvey() {
+      const form = document.getElementById('surveyForm');
+      const data = {
+        company: company,
+        q1: form.q1.value,
+        q2: form.q2.value,
+        // Добавьте остальные поля
+      };
+      tg.sendData(JSON.stringify(data)); // Отправка с компанией
+      tg.showPopup({message: "Спасибо за прохождение опроса!"});
+      tg.close();
+    }
+  </script>
+</body>
+</html>
